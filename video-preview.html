@@ -1,0 +1,9 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forge Legends v5.9 test</title><body style="background:#171d26;color:#eee;font:16px system-ui;padding:20px"><h1>FORGE LEGENDS v5.9 — test</h1><p id="status">Oyun hazırlanıyor...</p><script>
+(async()=>{try{
+ const [a,b]=await Promise.all([fetch('./index.html',{cache:'no-store'}),fetch('./video-v59.js',{cache:'no-store'})]);if(!a.ok||!b.ok)throw Error('Oyun veya modül okunamadı.');
+ let html=await a.text(),patch=await b.text();const marker="$('studio31').hidden=true;studioDone31=true;$('choose').hidden=true;boot30();";if(!html.includes(marker)||!html.includes("KEY='forge-v1'"))throw Error('Uyumsuz oyun sürümü.');
+ try{if(!localStorage.getItem('forge-video-v59-test')&&localStorage.getItem('forge-v1'))localStorage.setItem('forge-video-v59-test',localStorage.getItem('forge-v1'));}catch(e){}
+ html=html.replace("KEY='forge-v1'","KEY='forge-video-v59-test'").replace('<title>ASHKARA</title>','<title>FORGE LEGENDS v5.9 TEST</title>').replace("if('serviceWorker' in navigator){let hadController","if(false){let hadController").replace(marker,()=>patch+'\n'+marker);
+ document.open();document.write(html);document.close();
+}catch(e){document.getElementById('status').textContent='Test açılmadı: '+e.message;}})();
+</script></body></html>
